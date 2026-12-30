@@ -446,7 +446,7 @@ export function LogMonitor() {
                   <SelectValue placeholder="Select job to watch..." />
                 </SelectTrigger>
                 <SelectContent>
-                  {(jobs.data || []).map((j) => (
+                  {jobs.map((j) => (
                     <SelectItem key={j.id} value={j.id}>
                       {j.name}
                     </SelectItem>

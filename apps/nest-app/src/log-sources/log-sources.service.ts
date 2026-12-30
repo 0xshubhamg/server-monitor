@@ -4,6 +4,7 @@ import { UpdateLogSourceDto } from './dto/update-log-source.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { LogSource, LogSourceStatus } from './entities/log-source.entity';
 import { Repository } from 'typeorm';
+import { conflictIfInUse } from '../shared/db/conflict-if-in-use';
 
 @Injectable()
 export class LogSourcesService {
@@ -51,6 +52,9 @@ export class LogSourcesService {
 
   async remove(id: string, ownerId: string) {
     const logSource = await this.getById(id, ownerId);
-    return this.repo.remove(logSource);
+    return conflictIfInUse(
+      this.repo.remove(logSource),
+      'log source is used by a job',
+    );
   }
 }

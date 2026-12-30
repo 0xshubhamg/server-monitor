@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { Server, Database, ClipboardList, AlertTriangle, Ticket, Activity, TrendingUp } from 'lucide-react'
+import { Server, Database, ClipboardList, Ticket, Activity, TrendingUp } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { remoteServersApi, logSourcesApi, jobsApi, ticketsApi } from '@/lib/api'

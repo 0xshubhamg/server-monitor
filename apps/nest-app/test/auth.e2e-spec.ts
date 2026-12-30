@@ -4,8 +4,6 @@ import { DataSource } from 'typeorm';
 import { App } from 'supertest/types';
 import request from 'supertest';
 import { AppModule } from './../src/app.module';
-import { DatabaseModule } from '@/database/database.module';
-import { DatabaseTestModule } from '@/database/database-test.module';
 import { OPERATOR_USER } from '@/auth/auth.constants';
 import { resetDatabase } from './test-utils';
 
@@ -20,8 +18,6 @@ describe('AuthController (e2e)', () => {
     moduleFixture = await Test.createTestingModule({
       imports: [AppModule],
     })
-      .overrideModule(DatabaseModule)
-      .useModule(DatabaseTestModule)
       .compile();
 
     app = moduleFixture.createNestApplication();

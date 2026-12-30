@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { NavLink, Outlet } from 'react-router-dom'
 import {
   LayoutDashboard,
   Server,
@@ -23,8 +23,6 @@ const navItems = [
 ]
 
 export function Layout() {
-  const location = useLocation()
-
   return (
     <div className="flex h-screen w-full overflow-hidden bg-[#080c14]">
       {/* Sidebar */}

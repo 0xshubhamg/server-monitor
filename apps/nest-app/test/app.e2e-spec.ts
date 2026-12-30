@@ -3,8 +3,6 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { DataSource } from 'typeorm';
 import { App } from 'supertest/types';
 import { AppModule } from './../src/app.module';
-import { DatabaseModule } from '@/database/database.module';
-import { DatabaseTestModule } from '@/database/database-test.module';
 
 describe('AppController (e2e)', () => {
   let app: INestApplication<App>;
@@ -14,8 +12,6 @@ describe('AppController (e2e)', () => {
     moduleFixture = await Test.createTestingModule({
       imports: [AppModule],
     })
-      .overrideModule(DatabaseModule)
-      .useModule(DatabaseTestModule)
       .compile();
 
     app = moduleFixture.createNestApplication();

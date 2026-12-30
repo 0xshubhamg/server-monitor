@@ -7,6 +7,7 @@ import {
   RemoteServerStatus,
 } from './entities/remote-server.entity';
 import { Repository } from 'typeorm';
+import { conflictIfInUse } from '../shared/db/conflict-if-in-use';
 
 @Injectable()
 export class RemoteServersService {
@@ -45,6 +46,9 @@ export class RemoteServersService {
   }
 
   remove(id: string) {
-    return this.repo.delete(id);
+    return conflictIfInUse(
+      this.repo.delete(id),
+      'remote server is used by a job',
+    );
   }
 }

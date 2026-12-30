@@ -20,7 +20,9 @@ export class LogAnalysisService {
     await this.logAnalysisJobService.markRunning(job);
 
     for (const log of logs) {
-      const message = log['message'] || 'Untitled Log Message';
+      const raw = log['message'] || 'Untitled Log Message';
+      const message = typeof raw === 'string' ? raw : JSON.stringify(raw);
+
       const level = log['level'] || 'error';
 
       await this.logAnalysisJobService.addAnomaly(job, {

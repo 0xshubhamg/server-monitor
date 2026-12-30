@@ -1,4 +1,11 @@
-import { Body, Controller, HttpCode, Param, Post } from '@nestjs/common';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  HttpCode,
+  Param,
+  Post,
+} from '@nestjs/common';
 import { LogAnalysisService } from './log-analysis.service';
 import { ApiBearerAuth, ApiBody, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '@/auth/current-user.decorator';
@@ -20,6 +27,12 @@ export class LogAnalysisController {
     @Body() body: Array<Record<string, any>>,
     @CurrentUser() currentUser: ICurrentUser,
   ) {
+    if (
+      !Array.isArray(body) ||
+      !body.every((log) => log instanceof Object && !Array.isArray(log))
+    ) {
+      throw new BadRequestException('Body must be a list of log objects');
+    }
     return this.logAnalysisService.ingestLogs(jobId, currentUser.id, body);
   }
 }

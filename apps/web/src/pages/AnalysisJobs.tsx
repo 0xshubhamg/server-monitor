@@ -67,7 +67,7 @@ function JobForm({ job, onClose }: { job?: LogAnalysisJob; onClose: () => void }
         <>
           <div className="space-y-1.5">
             <Label>Type *</Label>
-            <Select value={type} onValueChange={setType}>
+            <Select value={type} onValueChange={v => setType(v as typeof type)}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="one_time">One-time</SelectItem>

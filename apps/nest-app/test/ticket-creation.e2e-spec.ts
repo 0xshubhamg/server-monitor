@@ -6,8 +6,6 @@ import request from 'supertest';
 
 import { AppModule } from '../src/app.module';
 import { resetDatabase } from './test-utils';
-import { DatabaseTestModule } from '@/database/database-test.module';
-import { DatabaseModule } from '@/database/database.module';
 import { CreateRemoteServerDto } from '@/remote-servers/dto/create-remote-server.dto';
 import { CreateLogAnalysisJobDto } from '@/log-analysis/log-analysis-jobs/dto/create-log-analysis-job.dto';
 import { LogAnalysisJobType } from '@/log-analysis/log-analysis-jobs/entities/log-analysis-job.entity';
@@ -22,8 +20,6 @@ describe('Ticket Creation (e2e)', () => {
     moduleFixture = await Test.createTestingModule({
       imports: [AppModule],
     })
-      .overrideModule(DatabaseModule)
-      .useModule(DatabaseTestModule)
       .compile();
 
     app = moduleFixture.createNestApplication();

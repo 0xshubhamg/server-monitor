@@ -31,7 +31,8 @@ export default function App() {
     };
 
     Object.entries(defaults).forEach(([k, v]) => {
-      if (!localStorage.getItem(k)) {
+      if (localStorage.getItem(k) === "undefined") localStorage.removeItem(k);
+      if (v && !localStorage.getItem(k)) {
         localStorage.setItem(k, v);
       }
     });

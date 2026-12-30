@@ -49,7 +49,7 @@ function SourceForm({ source, onClose }: { source?: LogSource; onClose: () => vo
       </div>
       <div className="space-y-1.5">
         <Label>Type *</Label>
-        <Select value={type} onValueChange={setType}>
+        <Select value={type} onValueChange={v => setType(v as typeof type)}>
           <SelectTrigger><SelectValue /></SelectTrigger>
           <SelectContent>
             <SelectItem value="prometheus">Prometheus</SelectItem>
@@ -60,7 +60,7 @@ function SourceForm({ source, onClose }: { source?: LogSource; onClose: () => vo
       {source && (
         <div className="space-y-1.5">
           <Label>Status</Label>
-          <Select value={status} onValueChange={setStatus}>
+          <Select value={status} onValueChange={v => setStatus(v as typeof status)}>
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
               {['online', 'offline', 'unknown'].map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}
